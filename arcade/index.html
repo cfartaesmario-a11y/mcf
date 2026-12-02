@@ -1395,6 +1395,216 @@ GAMES.ajedrez4={
 
 </script>
 <script>
+/* ===== UNO dins de MCF Arcade (online per sales, totes les regles) =====
+   Carta = string: color(R/Y/G/B/K) + valor('0'..'9','S','R','D','W','F')
+   K = comodí (negre). W=comodí, F=comodí +4.
+   state={deck,discard,hands:[[..]],cur,dir,color,drew,vuln,status,winner,msg,start}
+*/
+(function(){
+var UCOL={R:'#d12f2f',Y:'#e8b100',G:'#2a9d3f',B:'#2769d4',K:'#1a1a1a'};
+var UNAME={R:'Vermell',Y:'Groc',G:'Verd',B:'Blau'};
+function cColor(c){return c[0];} function cVal(c){return c.slice(1);}
+
+function buildDeck(){
+  var d=[], cols=['R','Y','G','B'];
+  cols.forEach(function(col){ d.push(col+'0');
+    for(var v=1;v<=9;v++){ d.push(col+v); d.push(col+v); }
+    ['S','R','D'].forEach(function(a){ d.push(col+a); d.push(col+a); });
+  });
+  for(var i=0;i<4;i++){ d.push('KW'); d.push('KF'); }
+  return d;
+}
+function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+
+function unoInit(n){
+  var deck=shuffle(buildDeck());
+  var hands=[]; for(var s=0;s<n;s++){ hands.push(deck.splice(0,7)); }
+  // primera carta: que sigui número (si no, al fons i tornar a robar)
+  var top;
+  while(true){ top=deck.shift(); if('0123456789'.indexOf(cVal(top))>=0) break; deck.push(top); }
+  return {n:n,deck:deck,discard:[top],hands:hands,cur:0,dir:1,color:cColor(top),drew:-1,vuln:-1,status:'playing',winner:-1,msg:''};
+}
+
+function topCard(st){ return st.discard[st.discard.length-1]; }
+function legal(card,st){ var c=cColor(card),v=cVal(card);
+  if(c==='K'){ if(v==='F'){ return !handHasColor(st.hands[st.cur],st.color); } return true; }
+  return c===st.color || v===cVal(topCard(st));
+}
+function handHasColor(hand,color){ return hand.some(function(cd){ return cColor(cd)===color; }); }
+function nextSeat(st,from,steps){ var s=from; for(var i=0;i<steps;i++){ s=(s+st.dir+st.n)%st.n; } return s; }
+function reshuffleIfNeeded(st){ if(st.deck.length===0){ var top=st.discard.pop(); st.deck=shuffle(st.discard); st.discard=[top]; } }
+function drawN(st,seat,k){ for(var i=0;i<k;i++){ reshuffleIfNeeded(st); if(st.deck.length===0)break; st.hands[seat].push(st.deck.shift()); } }
+
+/* aplica una jugada de carta (ja validada) */
+function playCard(st,seat,idx,chosenColor,uno){
+  var card=st.hands[seat].splice(idx,1)[0]; st.discard.push(card);
+  var c=cColor(card),v=cVal(card);
+  st.drew=-1; st.vuln=-1;
+  // color actiu
+  if(c==='K'){ st.color=chosenColor||'R'; } else { st.color=c; }
+  // victòria
+  if(st.hands[seat].length===0){ st.status='over'; st.winner=seat; st.msg=UNAME[['R','Y','G','B'][seat]]||('Jugador '+(seat+1)); return; }
+  // marcar vulnerable si ha quedat amb 1 carta i no ha cantat UNO
+  if(st.hands[seat].length===1 && !uno){ st.vuln=seat; }
+  // efectes
+  var skip=0;
+  if(v==='R'){ st.dir=-st.dir; if(st.n===2) skip=1; }
+  else if(v==='S'){ skip=1; }
+  else if(v==='D'){ var t=nextSeat(st,seat,1); drawN(st,t,2); skip=1; st.msg=cap(t)+' roba 2'; }
+  else if(v==='F'){ var t2=nextSeat(st,seat,1); drawN(st,t2,4); skip=1; st.msg=cap(t2)+' roba 4'; }
+  st.cur=nextSeat(st,seat,1+skip);
+}
+function cap(seat){ return UNAME[['R','Y','G','B'][seat]]||('J'+(seat+1)); }
+
+/* API arcade */
+var GAME={
+  label:'UNO', desc:'El clàssic UNO per a 2-4 jugadors. Totes les regles: +2, +4, canvi de sentit, comodins i cantar UNO.',
+  grad:'linear-gradient(145deg,#d12f2f,#2769d4)', minP:2, maxP:4,
+  init:function(n){ return unoInit(n); },
+  move:function(r,mv,seat){
+    if(r.status!=='playing') return; var st=r.state;
+    // CANTAR UNO (abans de jugar l'anteúltima): marca intenció
+    if(mv.sayUno){ st.said=st.said||[]; st.said[seat]=true; return; }
+    // PILLAR: qualsevol pot pillar el vulnerable
+    if(mv.catch!=null){ if(st.vuln>=0 && st.vuln!==seat && st.hands[st.vuln] && st.hands[st.vuln].length===1){ drawN(st,st.vuln,2); st.msg=cap(st.vuln)+' no ha cantat UNO: +2'; st.vuln=-1; } return; }
+    if(st.cur!==seat) return;               // la resta només en el teu torn
+    if(mv.play!=null){
+      var idx=mv.play; var card=st.hands[seat][idx]; if(!card) return;
+      if(!legal(card,st)) return;
+      var uno = mv.uno || (st.said&&st.said[seat]);
+      if(st.said) st.said[seat]=false;
+      playCard(st,seat,idx,mv.color,uno);
+      r.turn=st.cur; if(st.status==='over'){ r.status='over'; r.winner=st.winner; }
+      return;
+    }
+    if(mv.draw){
+      if(st.drew===seat) return;            // ja has robat
+      reshuffleIfNeeded(st);
+      if(st.deck.length){ var cd=st.deck.shift(); st.hands[seat].push(cd);
+        if(legal(cd,st)){ st.drew=seat; st.msg='Has robat; pots jugar-la o passar'; return; } }
+      // no jugable -> passa torn
+      st.drew=-1; st.cur=nextSeat(st,seat,1); r.turn=st.cur; return;
+    }
+    if(mv.pass){ if(st.drew!==seat) return; st.drew=-1; st.cur=nextSeat(st,seat,1); r.turn=st.cur; return; }
+  },
+  render:function(st,root,ctx){ unoRender(st,root,ctx); }
+};
+
+/* ---------- UI ---------- */
+function ensureCSS(){ if(document.getElementById('cssuno'))return; var s=document.createElement('style'); s.id='cssuno';
+  s.textContent=
+  ".uwrap{display:flex;flex-direction:column;gap:14px;align-items:center;width:100%}"+
+  ".uopp{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}"+
+  ".uo{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 12px;border:1px solid #242a35;border-radius:12px;background:#121620;min-width:78px}"+
+  ".uo.turn{border-color:#f5c84b;box-shadow:0 0 0 2px rgba(245,200,75,.25)}"+
+  ".uo .nm{font-size:13px;font-weight:700}.uo .ct{font-size:12px;color:#9aa2ad}"+
+  ".uo .backs{display:flex}.uo .bk{width:14px;height:20px;border-radius:3px;background:linear-gradient(145deg,#333,#111);border:1px solid #000;margin-left:-6px}"+
+  ".utable{display:flex;align-items:center;gap:20px;justify-content:center;flex-wrap:wrap}"+
+  ".ucard{width:64px;height:92px;border-radius:10px;position:relative;display:grid;place-items:center;font-weight:900;color:#fff;box-shadow:0 4px 10px rgba(0,0,0,.4);border:2px solid rgba(255,255,255,.15);user-select:none}"+
+  ".ucard .ov{position:absolute;inset:8px;background:rgba(255,255,255,.92);border-radius:50%/42%;transform:rotate(-20deg)}"+
+  ".ucard .lb{position:relative;font-size:30px}.ucard.sm{width:44px;height:64px}.ucard.sm .lb{font-size:20px}"+
+  ".ucard.big{width:84px;height:120px}.ucard.big .lb{font-size:40px}"+
+  ".ucard .cnr{position:absolute;font-size:11px;top:4px;left:5px;color:#fff}.ucard .cnr.br{top:auto;left:auto;bottom:4px;right:5px}"+
+  ".udraw{width:64px;height:92px;border-radius:10px;background:linear-gradient(145deg,#2a2a2a,#0e0e0e);border:2px solid #000;display:grid;place-items:center;cursor:pointer;color:#fff;font-weight:800;font-size:13px;text-align:center}"+
+  ".ucolor{width:26px;height:26px;border-radius:7px;border:2px solid #fff}"+
+  ".uhand{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:100%;padding:4px}"+
+  ".uhand .ucard{cursor:pointer;transition:transform .1s}.uhand .ucard.ok:hover{transform:translateY(-8px)}"+
+  ".uhand .ucard.no{opacity:.4;filter:grayscale(.4);cursor:default}"+
+  ".ubtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}"+
+  ".uno-badge{position:absolute;top:-8px;right:-8px;background:#ff3b3b;color:#fff;font-size:10px;font-weight:800;border-radius:999px;padding:2px 6px;border:1px solid #fff}";
+  document.head.appendChild(s);
+}
+function sym(v){ return v==='S'?'⊘':v==='R'?'⇄':v==='D'?'+2':v==='W'?'★':v==='F'?'+4':v; }
+function cardEl(card,cls){ var c=cColor(card),v=cVal(card); var d=el('div','ucard'+(cls?' '+cls:'')); d.style.background=UCOL[c];
+  if(c==='K'){ d.style.background='#1a1a1a';
+    var q=el('div'); q.style.cssText='position:absolute;inset:10px;border-radius:50%;background:conic-gradient(#d12f2f 0 90deg,#e8b100 90deg 180deg,#2a9d3f 180deg 270deg,#2769d4 270deg)';d.appendChild(q);
+    var lb=el('div','lb',sym(v)); lb.style.position='relative'; lb.style.color='#fff'; lb.style.textShadow='0 1px 2px #000'; d.appendChild(lb);
+  } else {
+    var ov=el('div','ov'); d.appendChild(ov);
+    var lb2=el('div','lb',sym(v)); lb2.style.color=UCOL[c]; d.appendChild(lb2);
+    var a=el('div','cnr',sym(v)); var b=el('div','cnr br',sym(v)); d.appendChild(a); d.appendChild(b);
+  }
+  return d;
+}
+function colorPick(cb){ var m=el('div','modal'); var c=el('div','card'); c.style.maxWidth='280px';
+  c.innerHTML='<div style="font-weight:800;margin-bottom:12px;text-align:center">Tria un color</div>';
+  var row=el('div','row'); row.style.justifyContent='center';
+  ['R','Y','G','B'].forEach(function(col){ var b=el('button'); b.style.cssText='width:54px;height:54px;border-radius:12px;border:2px solid #fff;cursor:pointer;background:'+UCOL[col];
+    b.onclick=function(){ m.remove(); cb(col); }; row.appendChild(b); });
+  c.appendChild(row); m.appendChild(c); document.body.appendChild(m);
+}
+
+function unoRender(st,root,ctx){
+  ensureCSS();
+  var me=ctx.mySeat, wrap=el('div','uwrap');
+  // oponents
+  var opp=el('div','uopp');
+  for(var s=0;s<st.n;s++){ if(s===me)continue; var o=el('div','uo'+(st.cur===s&&st.status==='playing'?' turn':''));
+    var seatName=(ctx.room.seats&&ctx.room.seats[s])?ctx.room.seats[s].name:('J'+(s+1));
+    o.appendChild(el('div','nm',seatName));
+    var backs=el('div','backs'); var k=Math.min(st.hands[s].length,7); for(var i=0;i<k;i++){ backs.appendChild(el('div','bk')); } o.appendChild(backs);
+    o.appendChild(el('div','ct',st.hands[s].length+' cartes'));
+    if(st.vuln===s){ var cb=el('button','btn warn'); cb.style.cssText='padding:4px 8px;font-size:11px;margin-top:3px'; cb.textContent='Pillar UNO!';
+      cb.onclick=function(){ ctx.play({catch:1}); }; o.appendChild(cb); }
+    opp.appendChild(o);
+  }
+  wrap.appendChild(opp);
+
+  // taula: descartada + color + robar
+  var table=el('div','utable');
+  table.appendChild(cardEl(topCard(st),'big'));
+  var mid=el('div'); mid.style.cssText='display:flex;flex-direction:column;align-items:center;gap:6px';
+  var cc=el('div','ucolor'); cc.style.background=UCOL[st.color]; mid.appendChild(cc);
+  mid.appendChild(el('div','muted',st.dir>0?'Sentit ↻':'Sentit ↺'));
+  table.appendChild(mid);
+  var draw=el('div','udraw'); draw.innerHTML='ROBAR';
+  if(ctx.myTurn&&st.drew!==me&&st.status==='playing'){ draw.onclick=function(){ ctx.play({draw:true}); }; } else { draw.style.opacity='.5';draw.style.cursor='default'; }
+  table.appendChild(draw);
+  wrap.appendChild(table);
+
+  // missatge/estat
+  var info=el('div','muted'); info.style.cssText='text-align:center;font-size:13px;min-height:18px';
+  if(st.status==='over'){ info.textContent=''; }
+  else if(st.cur===me){ info.innerHTML='<b style="color:#8ee6b0">El teu torn</b>'+(st.drew===me?' · has robat: juga o passa':'')+(st.msg?' · '+st.msg:''); }
+  else { var tn=(ctx.room.seats&&ctx.room.seats[st.cur])?ctx.room.seats[st.cur].name:('J'+(st.cur+1)); info.innerHTML='Torn de <b>'+tn+'</b>'+(st.msg?' · '+st.msg:''); }
+  wrap.appendChild(info);
+
+  // la teva mà
+  var hand=el('div','uhand');
+  var myhand=st.hands[me]||[];
+  myhand.forEach(function(card,idx){ var ok=ctx.myTurn&&st.status==='playing'&&legal(card,st);
+    var ce=cardEl(card,'sm '+(ok?'ok':'no'));
+    if(ok){ ce.onclick=function(){ var near1=(myhand.length===2); // jugar deixarà 1 carta
+        function go(color){ var uno=false; if(near1){ /* preguntar UNO */ }
+          if(cColor(card)==='K'){ ctx.play({play:idx,color:color,uno:unoFlag}); } else { ctx.play({play:idx,uno:unoFlag}); } }
+        var unoFlag=false;
+        if(near1){ askUno(function(saidUno){ unoFlag=saidUno; if(cColor(card)==='K'){ colorPick(function(col){ ctx.play({play:idx,color:col,uno:unoFlag}); }); } else { ctx.play({play:idx,uno:unoFlag}); } }); }
+        else if(cColor(card)==='K'){ colorPick(function(col){ ctx.play({play:idx,color:col}); }); }
+        else { ctx.play({play:idx}); }
+      }; }
+    hand.appendChild(ce);
+  });
+  wrap.appendChild(hand);
+
+  // botons
+  var btns=el('div','ubtns');
+  if(ctx.myTurn&&st.drew===me&&st.status==='playing'){ var pb=el('button','btn sec','Passar'); pb.onclick=function(){ ctx.play({pass:true}); }; btns.appendChild(pb); }
+  wrap.appendChild(btns);
+  root.appendChild(wrap);
+}
+function askUno(cb){ var m=el('div','modal'); var c=el('div','card'); c.style.maxWidth='300px';
+  c.innerHTML='<div style="font-weight:800;font-size:18px;margin-bottom:6px;text-align:center">Et queda 1 carta!</div><div class="muted" style="text-align:center;margin-bottom:14px">Cantes UNO? Si no ho fas, et poden pillar (+2).</div>';
+  var row=el('div','row'); row.style.justifyContent='center';
+  var y=el('button','btn','Cantar UNO!'); y.onclick=function(){ m.remove(); cb(true); };
+  var no=el('button','btn sec','No cantar'); no.onclick=function(){ m.remove(); cb(false); };
+  row.appendChild(y); row.appendChild(no); c.appendChild(row); m.appendChild(c); document.body.appendChild(m);
+}
+
+GAMES.uno=GAME;
+})();
+
+</script>
+<script>
 /* arranque */
 showLobby();
 </script>
