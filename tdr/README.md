@@ -4,18 +4,24 @@ Presentació del treball de recerca «Optimització aerodinàmica en l’aviaci�
 
 ## Com es fa servir
 
-La web té quatre opcions. Tots els aparells han de tenir el mateix codi de sala, que surt a baix del menú.
+La web té quatre opcions. Tots els aparells han de tenir el mateix codi de sala: surt a dalt a la dreta, i si hi toques en veus el QR.
 
 | Opció | On s’obre | Què fa |
 |---|---|---|
-| Presentar | Ordinador de classe | La pantalla gran |
-| Carregar gràfics | Ordinador de casa | Dibuixa el 3D i l’envia a classe en directe |
-| Comandaments | Tauleta | El simulador: flaps, angle, pes i vista |
+| Presentar | Ordinador de classe | La pantalla gran. Primer pregunta a quin ordinador es connecta |
+| Carregar gràfics | Ordinador de casa | Dibuixa el 3D i l’envia |
+| Comandaments | Tauleta | Només controls: flaps, angle, pes, vista, girar i llums |
 | Guió | Mòbil o tauleta | El text de cada escena i el cronòmetre, que passen sols |
 
-Si l’ordinador de casa no hi és, o la xarxa de classe no deixa passar el vídeo, «Presentar» fa els gràfics al mateix ordinador sense que calgui tocar res.
+1. A casa, obre «Carregar gràfics» i deixa la pàgina oberta.
+2. A classe, obre «Presentar» i prem «Connecta-m’hi» a la targeta de l’ordinador de casa. Aquest aparell només rep la imatge; el 3D no s’hi carrega.
+3. Si no hi ha cap ordinador, o no en vols fer servir cap, tria «Aquest aparell».
 
-Tecles a «Presentar»: → avança, ← torna, F pantalla completa, B negre, L simulador, G canvia entre els gràfics de casa i els d’aquest ordinador, Q qualitat, Inici torna al principi, C crèdits.
+En moure el ratolí a dalt de tot surt d’on ve la imatge. Si l’ordinador de casa es talla, ho diu a la pantalla, prova de reconnectar i, si no torna en uns segons, continua a la mateixa escena amb l’aparell de classe.
+
+Quan la xarxa no permet la connexió directa, el vídeo passa per Firebase.
+
+Tecles a «Presentar»: → avança, ← torna, F pantalla completa, B negre, L simulador, G d’on ve la imatge, Q qualitat, Inici torna al principi, C crèdits.
 
 ## Com està feta
 
