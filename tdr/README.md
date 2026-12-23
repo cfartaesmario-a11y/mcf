@@ -17,7 +17,7 @@ La web té quatre opcions. Tots els aparells han de tenir el mateix codi de sala
 2. A classe, obre «Presentar» i prem «Connecta-m’hi» a la targeta de l’ordinador de casa. Aquest aparell només rep la imatge; el 3D no s’hi carrega.
 3. Si no hi ha cap ordinador, o no en vols fer servir cap, tria «Aquest aparell».
 
-En moure el ratolí a dalt de tot surt d’on ve la imatge. Si l’ordinador de casa es talla, ho diu a la pantalla, prova de reconnectar i, si no torna en uns segons, continua a la mateixa escena amb l’aparell de classe.
+En moure el ratolí a dalt de tot surt d’on ve la imatge. Si l’ordinador de casa es talla, ho diu a la pantalla, prova de reconnectar i, si no torna en uns segons, continua a la mateixa escena amb l’aparell de classe. Un mòbil, un Chromebook o un ordinador fluix no ho fan sols: cal prémer «Segueix aquí».
 
 Quan la xarxa no permet la connexió directa, el vídeo passa per Firebase.
 
