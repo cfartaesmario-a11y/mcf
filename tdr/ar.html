@@ -1,0 +1,59 @@
+<!doctype html><html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Emporta-te’l · Airbus A350 en realitat augmentada</title><meta name="description" content="L’A350 damunt la taula o al pati, a mida real."><meta name="theme-color" content="#ffffff"><meta property="og:title" content="Emporta-te l’A350"><meta property="og:description" content="Damunt la taula o al pati, a mida real."><meta property="og:image" content="https://cfartaesmario-a11y.github.io/mcf/tdr/ar/previa.jpg"><link rel="icon" href="icona.svg" type="image/svg+xml"><link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="ar/a350.glb" as="fetch" crossorigin>
+<style>
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(archivo.woff2) format('woff2')}
+:root{--ac:#ff3d14;--s:env(safe-area-inset-bottom,0px);--t:env(safe-area-inset-top,0px);--p:clamp(16px,4.6vw,44px);--so:cubic-bezier(.22,1,.36,1);--sp:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#fff;color:#0a0a0b;font-family:Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none}
+main{position:fixed;inset:0;height:100dvh;background:radial-gradient(130% 78% at 50% 40%,#fff 0,#f3f4f5 42%,#cdd0d5 100%);display:flex;flex-direction:column}
+h1{position:absolute;z-index:2;left:var(--p);top:calc(var(--t) + clamp(18px,4.4vh,46px));margin:0;font-size:clamp(46px,min(14.4vw,13vh),124px);font-weight:790;font-stretch:112%;letter-spacing:-.045em;line-height:.9;pointer-events:none;animation:en 1s var(--so) both}
+#v{position:absolute;inset:0;width:100%;height:100%;--poster-color:transparent;--progress-bar-height:0px;outline:0;touch-action:none;cursor:grab}#v:active{cursor:grabbing}
+#v picture,#v img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.bx{position:relative;z-index:2;margin-top:auto;padding:0 var(--p) calc(var(--s) + 10px);display:grid;gap:12px;pointer-events:none}.bx>*{pointer-events:auto}
+.bs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,2.6vw,16px);max-width:760px}
+.b{position:relative;border-radius:clamp(26px,7.4vw,36px);background:#0a0a0b;color:#fff;padding:clamp(16px,4.6vw,24px);min-height:clamp(132px,21vh,190px);display:flex;flex-direction:column;justify-content:space-between;gap:14px;box-shadow:0 26px 50px -26px #000b;transition:transform .55s var(--sp);animation:en 1s .12s var(--so) backwards}.b+.b{animation-delay:.2s}
+.b.ac{background:var(--ac);box-shadow:0 26px 50px -24px #ff3d14b0}.b:active{transform:scale(.955)}.b svg{width:clamp(44px,12.6vw,62px);height:auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.b b{display:block;font-size:clamp(21px,6vw,30px);font-weight:770;font-stretch:108%;letter-spacing:-.035em;line-height:1}.b small{display:block;margin-top:6px;font-size:clamp(14px,3.9vw,18px);font-weight:540;opacity:.86}
+.b a{position:absolute;inset:0;border-radius:inherit;overflow:hidden}.b a img{display:block;width:100%;height:100%;opacity:0}.b a:focus-visible{outline:3px solid #0a0a0b;outline-offset:3px}
+.b i{position:absolute;right:clamp(16px,4.6vw,24px);top:clamp(16px,4.6vw,24px);width:22px;height:22px;border-radius:50%;border:3px solid #fff4;border-top-color:#fff;opacity:0;transition:opacity .25s;pointer-events:none}.b.go i{opacity:1;animation:gi .8s linear infinite}
+.no{margin:0;font-size:clamp(17px,4.6vw,22px);font-weight:600;letter-spacing:-.015em;line-height:1.2;max-width:21em;text-wrap:balance;animation:en 1s .12s var(--so) backwards}
+details{font-size:11px;line-height:1.4;color:#55585e;max-width:760px}summary{list-style:none;cursor:pointer;padding:6px 0}summary::-webkit-details-marker{display:none}details p{margin:0;max-height:38vh;overflow:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px}details[open] summary{display:none}details a{color:inherit}
+@keyframes en{from{opacity:0;transform:translateY(26px)}}@keyframes gi{to{transform:rotate(1turn)}}
+@media(max-height:520px) and (orientation:landscape){.bs{max-width:none;width:min(44vw,400px);margin-left:auto}#v{width:60vw}.b{min-height:112px;padding:14px 16px}.b svg{width:38px}.b b{font-size:19px}details{position:absolute;left:var(--p);bottom:calc(var(--s) + 4px);width:42vw}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><main>
+<h1>Emporta-te’l</h1>
+<model-viewer id="v" src="ar/a350.glb" alt="Airbus A350-900 en tres dimensions" autoplay camera-controls interaction-prompt="none" disable-tap disable-pan shadow-intensity="1.1" shadow-softness=".85" exposure="1.06" environment-image="neutral" auto-rotate auto-rotate-delay="1200" rotation-per-second="7deg" camera-target="0m 5m 0m" min-field-of-view="12deg" max-field-of-view="45deg" ar-modes="webxr"><picture slot="poster"><source media="(min-aspect-ratio:1/1)" srcset="ar/previa-h.webp"><img src="ar/previa-v.webp" alt=""></picture><button slot="ar-button" hidden></button></model-viewer>
+<div class="bx">
+<div class="bs" id="bs">
+<div class="b ac"><svg viewBox="0 0 48 34" aria-hidden="true"><path d="M5 21h38M10 21v11M38 21v11"/><path d="M10 9.500l11 3.500M38 9.500l-11 3.500M21 13a3 3 0 1 0 6 0a3 3 0 1 0-6 0M24 10V3.500"/></svg><div><b>A sobre la&nbsp;taula</b><small>67 cm · 1:100</small></div><i></i><a rel="ar" id="a0" aria-label="A sobre la taula" href="ar/a350-taula.usdz#canonicalWebPageURL=https://cfartaesmario-a11y.github.io/mcf/tdr/ar.html"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></a></div>
+<div class="b"><svg viewBox="0 0 48 34" aria-hidden="true"><path d="M1.500 6.500c.600 3 2.200 4.300 5 4.800L19 14M46.500 6.500c-.600 3-2.200 4.300-5 4.800L29 14M19 15a5 5.200 0 1 0 10 0a5 5.200 0 1 0-10 0M24 9.500V1.500M9.500 16.500a2.300 2.300 0 1 0 4.600 0a2.300 2.300 0 1 0-4.600 0M34 16.500a2.300 2.300 0 1 0 4.600 0a2.300 2.300 0 1 0-4.600 0M24 20.500V32M2 32h44"/><path d="M41 32v-4.200M41 24.200v.100" stroke-width="2.600"/></svg><div><b>A mida&nbsp;real</b><small>64,75 m · al pati</small></div><i></i><a rel="ar" id="a1" aria-label="A mida real" href="ar/a350-real.usdz#allowsContentScaling=0&canonicalWebPageURL=https://cfartaesmario-a11y.github.io/mcf/tdr/ar.html"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></a></div>
+</div>
+<p class="no" id="no" hidden></p>
+<details><summary>Model 3D: arya.g.winarto (CC BY 4.0) · FlightGear (GPL v2 o posterior) · hakai315 (CC BY 4.0)</summary><p><b>Airbus A350-900</b>: fuselatge i cues del model «Updated Airbus A350-941» d’arya.g.winarto (Sketchfab, <a href="https://creativecommons.org/licenses/by/4.0/deed.ca">CC BY 4.0</a>), decorat amb la lliurea Carbon F-WWCF i el tren d’aterratge del projecte A350XWB de FlightGear (<a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL v2 o posterior</a>). Ala i superfícies mòbils reconstruïdes a partir de la planta del model de FlightGear, amb perfil NASA SC(2)-0710. <b>Pales del motor</b>: «Roll Royce Trent XWB Engine» de hakai315 (CC BY 4.0). Visor: model-viewer (Apache 2.0). Airbus, A350 i les seves lliurees són marques dels seus propietaris. Mario Costin Fartaes, INS Pineda de Mar.</p></details>
+</div></main>
+<script>
+// els botons són enllaços de debò: l'AR s'obre encara que el visor no s'hagi carregat. iPhone i iPad: Quick Look (tal com surt a l'HTML). Android: Scene Viewer
+(function(){
+var u=navigator.userAgent,q=function(s){return document.querySelector(s)},v=q('#v'),A=[q('#a0'),q('#a1')],no=q('#no'),base=location.href.split(/[?#]/)[0],dit=matchMedia('(pointer:coarse)').matches,
+ios=/iPad|iPhone|iPod/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),andr=/Android/i.test(u)&&!/OculusBrowser/.test(u),l=document.createElement('a').relList,
+ql=ios&&(/CriOS|EdgiOS|FxiOS|DuckDuckGo/.test(u)||!!(l&&l.supports&&l.supports('ar'))),caigut=location.hash==='#sense-ar',xr=false;
+function sense(){q('#bs').hidden=true;no.hidden=false;no.textContent=dit?'Aquest aparell no té realitat augmentada. Gira l’avió amb el dit.':'Obre aquesta pàgina amb el mòbil i el tindràs damunt la taula.'}
+function posa(){
+ if(ql)return;
+ if(andr&&!caigut){A.forEach(function(a,i){var f=new URL('ar/a350-'+(i?'real':'taula')+'.glb',base).href;a.removeAttribute('rel');
+  a.href='intent://arvr.google.com/scene-viewer/1.2?file='+encodeURIComponent(f)+'&mode=ar_preferred&title='+encodeURIComponent('Airbus A350-900')+'&disable_occlusion=true&resizable='+(i?'false':'true')+'#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url='+encodeURIComponent(base+'#sense-ar')+';end;'});return}
+ sense();
+ // sense Scene Viewer ni Quick Look, però amb WebXR (ulleres, alguns Android): la sessió la fa model-viewer
+ if(navigator.xr&&navigator.xr.isSessionSupported)navigator.xr.isSessionSupported('immersive-ar').then(function(k){if(!k)return;xr=true;q('#bs').hidden=false;no.hidden=true;v.setAttribute('ar','')}).catch(function(){})}
+posa();addEventListener('hashchange',function(){if(location.hash==='#sense-ar'){caigut=true;posa()}});
+A.forEach(function(a,i){a.addEventListener('click',function(e){var b=a.parentNode;b.classList.add('go');setTimeout(function(){b.classList.remove('go')},6000);
+ if(xr){e.preventDefault();v.scale=i?'1 1 1':'.01 .01 .01';v.arScale=i?'fixed':'auto';if(v.updateComplete)v.updateComplete.then(function(){v.activateAR()})}})});
+v.addEventListener('ar-status',function(e){if(e.detail.status==='not-presenting'&&v.scale&&v.scale!=='1 1 1'){v.scale='1 1 1'}});
+// enquadrament: en vertical, més a prop i des de més amunt perquè l'avió ompli la pantalla
+function cam(){var r=innerWidth/innerHeight,c=r<.8?['44deg 57deg 126m','30deg']:r<1.3?['40deg 68deg 108m','30deg']:innerHeight<521?['40deg 76deg 112m','30deg']:['42deg 78deg 88m','30deg'];v.setAttribute('camera-orbit',c[0]);v.setAttribute('field-of-view',c[1]);v.setAttribute('camera-target',r<.8?'0m 1m 0m':r<1.3?'0m 3m 0m':'0m 5m 0m');
+ v.setAttribute('min-camera-orbit','auto 8deg 34m');v.setAttribute('max-camera-orbit','auto 96deg 190m')}
+cam();addEventListener('resize',cam);
+v.addEventListener('pointerdown',function(){v.removeAttribute('auto-rotate')},{once:true});
+self.ModelViewerElement={meshoptDecoderLocation:'data:text/javascript,0'}; // el descompressor ja va a dins: cap petició a fora
+})()
+</script><script type="module" src="ar/model-viewer.min.js"></script></body></html>

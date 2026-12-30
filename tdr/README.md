@@ -10,7 +10,7 @@ La web té quatre opcions. Tots els aparells han de tenir el mateix codi de sala
 |---|---|---|
 | Presentar | Ordinador de classe | La pantalla gran. Primer pregunta a quin ordinador es connecta |
 | Carregar gràfics | Ordinador de casa | Dibuixa el 3D i l’envia |
-| Comandaments | Tauleta | Només controls: flaps, angle, pes, vista, girar i llums |
+| Comandaments | Tauleta o mòbil | Només controls. Al simulador: flaps, angle, pes, vista, girar i llums. A l’escena de vol: pilotar l’A350 |
 | Guió | Mòbil o tauleta | El text de cada escena i el cronòmetre, que passen sols |
 
 1. A casa, obre «Carregar gràfics» i deixa la pàgina oberta.
@@ -18,6 +18,8 @@ La web té quatre opcions. Tots els aparells han de tenir el mateix codi de sala
 3. Si no hi ha cap ordinador, o no en vols fer servir cap, tria «Aquest aparell».
 
 En moure el ratolí a dalt de tot surt d’on ve la imatge. Si l’ordinador de casa es talla, ho diu a la pantalla, prova de reconnectar i, si no torna en uns segons, continua a la mateixa escena amb l’aparell de classe. Un mòbil, un Chromebook o un ordinador fluix no ho fan sols: cal prémer «Segueix aquí».
+
+A l’escena de vol, el mòbil és l’avió: baixa el costat dret i vira a la dreta, puja la vora de dalt cap a tu i aixeca el morro. «Recentra» fa que la postura del moment sigui el centre. Qui no vulgui inclinar-lo pot fer servir la palanca tàctil. A la pantalla gran hi ha un QR (`#CODI/v`) perquè qualsevol, amb el seu mòbil, premi «Agafa els comandaments» i piloti. Mana l’últim que els ha agafat.
 
 Quan la xarxa no permet la connexió directa, el vídeo passa per Firebase.
 
