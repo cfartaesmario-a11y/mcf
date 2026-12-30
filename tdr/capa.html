@@ -171,6 +171,10 @@ body.lt .lb3.lane.fi{text-shadow:0 0 calc(var(--u)*1) #0009,0 0 calc(var(--u)*.3
 body.lt .lb3.lane.fi b{font-size:calc(var(--u)*3.9)}body.lt .lb3.lane.fi small{font-size:calc(var(--u)*1.9)}#hud{transition:opacity .25s}
 .tx.pista h1{font-size:calc(var(--u)*4.05)}
 body.lt .lb3.lane.fi small{display:table;margin-left:auto;margin-right:auto;padding:.1em .6em .14em;border-radius:99px;background:#38383bf2;text-shadow:none}
+
+/* resultat del pes i de la temperatura: el nom i la distància, a dalt de cada fita */
+.lb3.lane.fi:not(.up){translate:-50% -100%;margin-top:calc(var(--u)*-.5)}.lb3.lane.fi:not(.up) b,.lb3.lane.fi.hi:not(.up) b{color:var(--ac);font-size:calc(var(--u)*4.1)}
+body.lt .lb3.lane.fi:not(.up){text-shadow:0 0 calc(var(--u)*.9) #fff,0 0 calc(var(--u)*.4) #fffb}body.lt .lb3.lane.fi:not(.up) small{color:#0a0a0b;background:none;padding:0;margin-bottom:0}body.lt .lb3.lane.fi:not(.up) b{color:#e62b00;font-size:calc(var(--u)*3.7)}
 /* ---------- Pilota'l (vola.js) ---------- */
 .tx.vo:before{content:"";position:absolute;z-index:-1;left:calc(var(--u)*-12);top:calc(var(--u)*-12);width:calc(var(--u)*56);height:calc(var(--u)*38);background:radial-gradient(closest-side,#000a,#0006 55%,#0000)}.tx.vo .vs{margin-top:calc(var(--u)*1.2);font-size:calc(var(--u)*2.1);font-weight:560}
 #vola{position:fixed;inset:0;pointer-events:none;color:#fff;opacity:0;transition:opacity .6s}#vola.on{opacity:1}
